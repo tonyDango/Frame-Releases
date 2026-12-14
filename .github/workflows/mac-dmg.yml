@@ -1,0 +1,182 @@
+name: Frame drag and drop DMG
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Published version, without the v'
+        required: true
+        type: string
+      sha256:
+        description: 'Verified SHA-256 of Frame-macOS-arm64.zip'
+        required: true
+        type: string
+permissions: {}
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 12
+    env:
+      VERSION: ${{ inputs.version }}
+      SHA256: ${{ inputs.sha256 }}
+      DMG: Frame-macOS-arm64.dmg
+    steps:
+      - name: Verify the published Apple Silicon application
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$SHA256" =~ ^[0-9a-f]{64}$ ]]
+          test "$(uname -m)" = arm64
+          sw_vers
+          curl -fsSL --retry 3 --proto '=https' --proto-redir '=https' -o Frame.zip \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/Frame-macOS-arm64.zip"
+          echo "$SHA256  Frame.zip" | shasum -a 256 -c -
+          ditto -x -k Frame.zip extracted
+          test "$(plutil -extract CFBundleIdentifier raw extracted/Frame.app/Contents/Info.plist)" = studio.frame.director
+          test "$(plutil -extract CFBundleShortVersionString raw extracted/Frame.app/Contents/Info.plist)" = "$VERSION"
+          codesign --verify --deep --strict extracted/Frame.app
+          for png in macos-dmg.png macos-dmg@2x.png; do
+            curl -fsSL --retry 3 --proto '=https' --proto-redir '=https' -o "$png" \
+              "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/artwork/$png"
+          done
+          shasum -a 256 macos-dmg*.png
+      - name: Create a read-only Finder window with Retina artwork
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r /dev/stdin <<'REQ'
+          dmgbuild==2.0.0 --hash=sha256:3d4f33f3a0def7ae2a43701a40aa6ae341f90445433694abd4bc67aab779d2f8
+          ds-store==1.3.4 --hash=sha256:6d8ae662921846c96b03c244a92aab19a5b4fb3d9cada118fc83cace9250f049
+          mac-alias==2.2.4 --hash=sha256:c20f95f75d7f966dd8ea2f84c317d4ff4abee0db9cc8a13b454891c15aa04226
+          REQ
+          python - <<'PY'
+          import os, subprocess
+          from dmgbuild import build_dmg
+
+          def open_root(folder, settings):
+              # Mark only the volume's Finder window for opening. No startup executable.
+              subprocess.run(['/usr/sbin/bless', '--folder', folder, '--openfolder', folder], check=True)
+
+          build_dmg(os.environ['DMG'], 'Frame', settings={
+              'format': 'UDZO', 'filesystem': 'HFS+', 'shrink': False,
+              'files': ['extracted/Frame.app'], 'symlinks': {'Applications': '/Applications'},
+              'icon': 'extracted/Frame.app/Contents/Resources/Frame.icns',
+              'background': 'macos-dmg.png', 'default_view': 'icon-view',
+              'show_status_bar': False, 'show_sidebar': False, 'show_toolbar': False,
+              'show_pathbar': False, 'show_tab_view': False, 'arrange_by': None,
+              'window_rect': ((160, 120), (720, 460)), 'icon_size': 112, 'text_size': 14,
+              'icon_locations': {'Frame.app': (175, 238), 'Applications': (545, 238)},
+              'create_hook': open_root,
+          })
+          PY
+          hdiutil verify "$DMG"
+      - name: Mount the final image and check Finder layout, artwork and copy target
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/venv/bin/activate"
+          volume=/Volumes/Frame
+          test ! -e "$volume"
+          open "$PWD/$DMG"
+          for n in {1..45}; do test -d "$volume/Frame.app" && break; sleep 1; done
+          test -d "$volume/Frame.app"
+          trap 'hdiutil detach "$volume"' EXIT
+          python - <<'PY'
+          import os, pathlib, subprocess
+          from ds_store import DSStore
+          from mac_alias import Alias
+          path = pathlib.Path('/Volumes/Frame')
+          assert os.statvfs(path).f_flag & os.ST_RDONLY, 'Unexpected writable image'
+          assert {p.name for p in path.iterdir() if not p.name.startswith('.')} == {'Applications','Frame.app'}
+          assert os.readlink(path/'Applications') == '/Applications' and (path/'Applications').is_dir()
+          with DSStore.open(str(path/'.DS_Store'),'r') as store:
+              window = store['.']['bwsp']
+              view = store['.']['icvp']
+              print('Finder window', window)
+              assert store['.']['icvl'][1] == b'icnv'
+              assert window['WindowBounds'] == '{{160, 120}, {720, 460}}'
+              assert not any(window[k] for k in ('ShowStatusBar','ShowSidebar','ShowToolbar','ShowPathbar'))
+              assert store['Frame.app']['Iloc'] == (175,238)
+              assert store['Applications']['Iloc'] == (545,238)
+              assert view['iconSize']==112 and view['labelOnBottom'] and view['arrangeBy']=='none'
+              alias = Alias.from_bytes(view['backgroundImageAlias'])
+              assert alias.target.filename=='.background.tiff' and alias.volume.name=='Frame'
+              assert (path/alias.target.filename).is_file()
+          # Query the real Finder when the hosted desktop allows Apple Events.
+          probe = '''tell application "Finder"
+          repeat 8 times
+            if exists Finder window "Frame" then
+              set w to Finder window "Frame"
+              return {bounds of w, current view of w, position of item "Frame.app" of disk "Frame", position of item "Applications" of disk "Frame"}
+            end if
+            delay 1
+          end repeat
+          return "No visible window reported"
+          end tell'''
+          try:
+              print('Finder desktop probe:', subprocess.run(['osascript','-e',probe],capture_output=True,text=True,timeout=14))
+          except subprocess.TimeoutExpired:
+              print('No Finder automation access on this runner')
+          PY
+          codesign --verify --deep --strict "$volume/Frame.app"
+          mkdir "Test Applications"
+          ditto "$volume/Frame.app" "Test Applications/Frame.app"
+          codesign --verify --deep --strict "Test Applications/Frame.app"
+      - name: Launch the copied application after ejecting the disk
+        shell: bash
+        run: |
+          set -euo pipefail
+          export FRAME_DATA_DIR="$RUNNER_TEMP/frame-sandbox"
+          export APP="$PWD/Test Applications/Frame.app"
+          python3 - <<'PY'
+          import os, json, pathlib, subprocess, time, urllib.request
+          root = pathlib.Path(os.environ['APP'])/'Contents'
+          res = root/'Resources'
+          site = res/'runtime/lib/python3.13/site-packages'
+          ffmpeg = next((site/'imageio_ffmpeg/binaries').glob('ffmpeg-macos-*'))
+          subprocess.run([ffmpeg,'-v','error','-f','lavfi','-i','color=red:s=128x72:d=1','-f','null','-'],check=True)
+          script = "import sys;sys.path.insert(0,sys.argv[1]);import desktop,app.server,WebKit,Security,objc,uvicorn,cryptography; print('Native imports passed')"
+          subprocess.run([res/'runtime/bin/python3','-I','-B','-c',script,res/'application'],check=True)
+          p = subprocess.Popen([root/'MacOS/Frame'])
+          try:
+              for _ in range(75):
+                  time.sleep(1)
+                  if p.poll() is not None:
+                      raise RuntimeError('App exited during launch: '+str(p.returncode))
+                  output = subprocess.run(['lsof','-nP','-a','-p',str(p.pid),'-iTCP','-sTCP:LISTEN','-Fn'],
+                                          capture_output=True,text=True).stdout
+                  for entry in output.splitlines():
+                      if not entry.startswith('n127.0.0.1:'):continue
+                      prefix = 'http://'+entry[1:]
+                      try:
+                          with urllib.request.urlopen(prefix+'/api/updates',timeout=2) as response:
+                              info=json.load(response)
+                      except Exception:continue
+                      assert info['version'] == os.environ['VERSION']
+                      with urllib.request.urlopen(prefix+'/api/settings') as response:
+                          assert json.load(response)['demo']
+                      with urllib.request.urlopen(prefix+'/') as response:
+                          assert b'Frame' in response.read()
+                      print('Frame backend ready:', info['version'])
+                      time.sleep(7)
+                      assert p.poll() is None
+                      break
+                  else:continue
+                  break
+              else:raise RuntimeError("Frame workspace was not ready")
+          finally:
+              if p.poll() is None:
+                  p.terminate()
+                  p.wait(timeout=15)
+          PY
+          codesign --verify --deep --strict "$APP"
+          shasum -a 256 "$DMG"
+      - name: Save the tested disk image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Frame-macOS-dmg
+          path: Frame-macOS-arm64.dmg
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
