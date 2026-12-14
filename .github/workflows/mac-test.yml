@@ -69,7 +69,10 @@ jobs:
               if magic not in {"cffaedfe", "cafebabe", "cafebabf", "feedfacf"}:
                   continue
               subprocess.run(["lipo", str(f), "-verify_arch", "arm64"], check=True)
-              subprocess.run(["codesign","--verify","--strict",str(f)], check=True)
+              # Some universal wheels carry a linker's signature for only one slice.
+              # Sign all native slices inside-out before sealing the outer bundle.
+              subprocess.run(["codesign","--force","--sign","-","--timestamp=none",str(f)], check=True)
+              subprocess.run(["codesign","--verify","--strict","--all-architectures",str(f)], check=True)
               count += 1
           assert count > 10
           print("Verified Mach-O dependencies:", count)
