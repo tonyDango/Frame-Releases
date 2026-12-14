@@ -9,11 +9,17 @@ Frame 是一款桌面视频创作工具。你可以从剧本、参考图或分�
 | 系统 | 正式发布的最新测试包 |
 | --- | --- |
 | Windows 64 位 | [下载 Windows 安装包](https://github.com/tonyDango/Frame-Releases/releases/latest/download/Frame-Windows-x64.msi) |
-| 配备 Apple 芯片的 Mac，macOS 14 或更高版本 | [下载 Mac 安装包](https://github.com/tonyDango/Frame-Releases/releases/latest/download/Frame-macOS-arm64.pkg) |
+| 配备 Apple 芯片的 Mac，macOS 14 或更高版本 | [下载 Mac 测试版 ZIP](https://github.com/tonyDango/Frame-Releases/releases/download/v1.16.0/Frame-macOS-arm64.zip) |
 
 [查看各版本的更新说明与附件](https://github.com/tonyDango/Frame-Releases/releases)
 
-测试包暂未使用 Windows 发布者证书或 Apple Developer ID 公证。请核对下载来源和发布说明中的 SHA-256。若操作系统阻止安装，请向发行方反馈。
+## Mac 首次打开
+
+1. 下载上方的 ZIP，解压后把 **Frame.app** 拖进「应用程序」。无需运行 PKG。压缩包里有一份图文指南。
+2. 从「应用程序」双击 Frame。测试版使用本地签名，尚无 Apple Developer ID 和 Apple 公证，macOS 可能会提醒无法验证开发者或无法检查恶意软件。
+3. 仅在确认来源可信、ZIP 与[发行页校验值](https://github.com/tonyDango/Frame-Releases/releases/tag/v1.16.0)一致，且遇到上述提醒时，打开「系统设置 → 隐私与安全性」，在 Frame 旁选择「仍要打开」，再确认「打开」。参见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+
+若提示「已损坏」「会损坏电脑」或校验不一致，请停止安装。无需关闭系统安全保护。Windows 测试包暂未使用发布者证书签名。
 
 ## 第一次使用
 
