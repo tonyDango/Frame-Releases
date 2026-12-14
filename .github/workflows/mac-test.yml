@@ -60,7 +60,7 @@ jobs:
                   magic = stream.read(4).hex()
               if magic not in {"cffaedfe", "cafebabe", "cafebabf", "feedfacf"}:
                   continue
-              subprocess.run(["lipo", "-verify_arch", "arm64", str(f)], check=True)
+              subprocess.run(["lipo", str(f), "-verify_arch", "arm64"], check=True)
               subprocess.run(["codesign","--verify","--strict",str(f)], check=True)
               count += 1
           assert count > 10
@@ -69,9 +69,15 @@ jobs:
           # Ad-hoc only. This workflow does not use an Apple signing identity or notarization.
           codesign --force --sign - --timestamp=none Frame.app
           codesign --verify --deep --strict --verbose=2 Frame.app
-          ditto -c -k --keepParent --norsrc Frame.app Frame-macOS-arm64.zip
+          mkdir portable
+          ditto Frame.app portable/Frame.app
+          curl -fsSL --retry 3 --proto '=https' --proto-redir '=https' \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/first-open.html" \
+            -o "portable/首次打开 Frame.html"
+          ditto -c -k --norsrc portable Frame-macOS-arm64.zip
           mkdir -p "Test Applications"
           ditto -x -k Frame-macOS-arm64.zip "Test Applications"
+          cmp "Test Applications/首次打开 Frame.html" "portable/首次打开 Frame.html"
           codesign --verify --deep --strict "Test Applications/Frame.app"
       - name: Launch the unpacked Mac build and test the workbench in demo mode
         shell: bash
