@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Frame · Mac 首次打开指南</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #edf3f3;
+  --page: rgb(255 255 255 / .85);
+  --ink: #193b3c;
+  --copy: #3d5052;
+  --muted: #4b6366;
+  --accent: #095f63;
+  --wash: #e2f0ef;
+  --rule: #d8e4e3;
+  --danger: #8e3720;
+  --warning: #fff0e5;
+  --warm: #ffe9bf;
+  --cool: #c8e2ea;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: clamp(16px,4vh,56px) 16px;
+  color: var(--copy);
+  background: radial-gradient(ellipse at 8% 0%,var(--warm),transparent 50%),
+              radial-gradient(ellipse at 100% 95%,var(--cool),transparent 58%),var(--bg);
+  background-attachment: fixed;
+  font: 15px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+main {
+  max-width: 860px;
+  margin: auto;
+  border: 1px solid rgb(255 255 255 / .42);
+  border-radius: 29px;
+  overflow: hidden;
+  background: var(--page);
+  box-shadow: 0 20px 75px rgb(27 68 70 / .11),0 3px 8px rgb(27 68 70 / .04);
+}
+header {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 30px 5%;
+  background: radial-gradient(ellipse at 91% 110%,#ffd277 1%,transparent 50%),
+              radial-gradient(ellipse at 22% 0%,#fff3cd 3%,transparent 60%),
+              linear-gradient(135deg,#fff7e6,#b5dbdf 85%);
+  color: #193b3c;
+}
+h1,h2,p { margin: 0; }
+h1 { font-size: 21px; line-height: 1.3; letter-spacing: -.03em; }
+h1 span { display: block; font: bold 73px/.99 Georgia,"Songti SC",serif; letter-spacing: -.065em; margin: 0 0 11px -2px; }
+header p { font-size: 13px; font-weight: 550; margin-top: 8px; }
+.guide { display: block; width: 51%; max-width: 370px; overflow: visible; }
+.guide text { fill: #173636; font: 600 15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+.ribbon { position: absolute; inset: auto 0 0 auto; width: 58%; height: 100%; z-index: -1; }
+.content { padding: 26px 5% 20px; }
+h2 { color: var(--ink); font-size: 18px; line-height: 1.5; }
+strong { color: var(--ink); font-weight: 640; }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 0; list-style: none; margin: 0 0 24px; }
+.steps li { display: flex; gap: 13px; }
+.steps b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  color: var(--accent); background: var(--wash);
+  font-size: 15px;
+}
+.steps p { margin-top: 4px; }
+section { border-top: 1px solid var(--rule); padding-top: 20px; }
+section > h2 { margin-bottom: 7px; }
+section p + p { margin-top: 7px; }
+a { color: var(--accent); text-underline-offset: .23em; text-decoration-thickness: 1px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+details { background: var(--wash); border-radius: 13px; padding: 0 16px; margin: 13px 0; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 620; padding: 10px 0; }
+details ol { padding: 0 0 14px 1.4em; font-size: 14px; margin: 0; }
+details li+li { margin-top: 4px; }
+code { font: 600 14px Menlo,monospace; color: var(--ink); user-select: all; white-space: nowrap; }
+aside { display: flex; gap: 10px; background: var(--warning); color: var(--danger); margin-top: 15px;
+  padding: 11px 15px; border-radius: 13px; line-height: 1.6; font-size: 14px; }
+aside svg { flex-shrink: 0; margin-top: 2px; }
+footer { display: flex; gap: 10px 22px; flex-wrap: wrap; margin-top: 17px; font-size: 14px; }
+footer a { font-weight: 580; }
+@media (max-width: 640px) {
+  header { padding: 23px 6% 19px; flex-direction: column; align-items: flex-start; }
+  h1 span { font-size: 58px; }
+  .guide { width: 92%; max-width: 308px; align-self: center; }
+  .ribbon { width: 95%; height: 60%; }
+  .steps { grid-template-columns: 1fr; gap: 17px; }
+  body { padding: 10px; }
+  main { border-radius: 23px; }
+  .content { padding: 22px 6%; }
+  footer { flex-direction: column; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #142426; --page: #1d3032; --ink: #f8f4eb; --copy: #dce6e4;
+    --muted: #acbdbd; --accent: #93e1d5; --wash: #2d4547; --rule: #395456;
+    --danger: #ffc6ab; --warning: #4f322a; --warm: #41382b; --cool: #23444c;
+  }
+  main { border-color: rgb(255 255 255 / .14); }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1><span>Frame</span>Mac 首次打开指南</h1>
+      <p>Apple 芯片 · macOS 14 或更高版本</p>
+    </div>
+    <svg class="ribbon" viewBox="0 0 480 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-18 242C112 115 224 301 506 21" fill="none" stroke="#467473" stroke-opacity=".18" stroke-width="45"/>
+      <path d="M-18 225C112 98 224 284 506 4 M-18 259C112 132 224 318 506 38" fill="none" stroke="#ffffef" stroke-width="3" stroke-dasharray="7 7"/>
+      <path d="M14 181Q26 49 235 -23M33 185Q57 48 282 -19" fill="none" stroke="white" stroke-opacity=".62"/>
+    </svg>
+    <svg class="guide" viewBox="0 0 370 150" role="img" aria-label="在访达里，将 Frame 拖到应用程序文件夹">
+      <defs>
+        <linearGradient id="plate" x2=".32" y2="1">
+          <stop stop-color="#fff"/><stop offset="1" stop-color="#fff4da"/>
+        </linearGradient>
+        <linearGradient id="fur" x2=".4" y2="1"><stop stop-color="#fff9ef"/><stop offset="1" stop-color="#f2d6b7"/></linearGradient>
+        <linearGradient id="folder" x2="0" y2="1"><stop stop-color="#91daff"/><stop offset="1" stop-color="#3a9de1"/></linearGradient>
+        <linearGradient id="wool" x2=".35" y2="1"><stop stop-color="#485371"/><stop offset="1" stop-color="#1c263f"/></linearGradient>
+        <filter id="drop" x="-25%" y="-25%" width="160%" height="170%">
+          <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#2c4841" flood-opacity=".21"/>
+        </filter>
+      </defs>
+      <g filter="url(#drop)">
+        <rect x="22" y="9" width="109" height="109" rx="27" fill="url(#plate)" stroke="white" stroke-width="2"/>
+        <path d="M68 93Q52 110 69 107L76 97Q80 110 91 107L84 92Z" fill="#e9a021"/>
+        <ellipse cx="76" cy="94" rx="22" ry="6" fill="#f2ba37"/>
+        <path d="M44 51C26 66 21 92 41 92Q56 92 56 61M103 49C121 60 132 90 111 92Q94 91 94 56" fill="#edccaa"/>
+        <ellipse cx="76" cy="65" rx="31" ry="30" fill="url(#fur)" stroke="#edd3b6"/>
+        <ellipse cx="76" cy="80" rx="17" ry="11" fill="#fff4e7"/>
+        <g fill="#332626"><ellipse cx="62" cy="66" rx="5" ry="6"/><ellipse cx="90" cy="66" rx="5" ry="6"/></g>
+        <g fill="#fff"><circle cx="64" cy="64" r="1.6"/><circle cx="92" cy="64" r="1.6"/></g>
+        <ellipse cx="76" cy="75" rx="4.8" ry="3.3" fill="#9c542a"/>
+        <path d="M68 80Q70 84 76 80Q81 84 84 80" fill="none" stroke="#693c22" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M68 31Q67 21 61 17" stroke="#31384f" stroke-width="5" stroke-linecap="round"/>
+        <path d="M40 60C30 35 91 7 108 37Q111 43 106 47C89 33 59 50 45 62Q41 65 40 60" fill="url(#wool)"/>
+        <path d="M247 39Q247 28 256 28H283L294 38H342Q351 38 351 47V99H247Z" fill="#2586c9"/>
+        <rect x="250" y="41" width="98" height="47" rx="6" fill="#f6fbff"/>
+        <rect x="244" y="45" width="110" height="62" rx="7" fill="url(#folder)" stroke="#90d9ff"/>
+        <path d="M295 59L314 92M303 59L284 92M281 82H317" stroke="#246fad" fill="none" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g stroke="#265756" stroke-linecap="round" fill="none"><path d="M158 67H214" stroke-width="3" stroke-dasharray="1 7"/><path d="M204 57L215 67L204 77" stroke-width="3.5"/></g>
+      <path d="M10 13Q11 24 20 25Q11 26 10 37Q8 26 0 25Q8 24 10 13" fill="#fff"/>
+      <path d="M146 87Q147 98 156 99Q147 100 146 111Q144 100 136 99Q144 98 146 87" fill="#d8951c"/>
+      <text x="77" y="143" text-anchor="middle">Frame.app</text>
+      <text x="299" y="143" text-anchor="middle">应用程序</text>
+    </svg>
+  </header>
+  <div class="content">
+    <ol class="steps">
+      <li><b aria-hidden="true">1</b><div>
+        <h2>拖入「应用程序」</h2>
+        <p>在访达中打开解压后的文件夹，把 <strong>Frame.app</strong> 拖到左侧的「应用程序」。</p>
+      </div></li>
+      <li><b aria-hidden="true">2</b><div>
+        <h2>从新位置启动</h2>
+        <p>打开「应用程序」，双击 <strong>Frame</strong>。如果工作台正常打开，就可以新建作品了。</p>
+      </div></li>
+    </ol>
+    <section>
+      <h2>如果 Mac 提示无法验证开发者</h2>
+      <p>测试版未使用 Apple Developer ID 签名，也未经过 Apple 公证。只在系统提示<strong>无法验证开发者</strong>或<strong>无法检查是否包含恶意软件</strong>时，才考虑以下步骤。</p>
+      <p>先确认 ZIP 来自 <a href="https://github.com/tonyDango/Frame-Releases/releases" rel="noreferrer">tonyDango/Frame-Releases</a>，核对对应版本的 ZIP 校验值，并确认你信任发布者。</p>
+      <details>
+        <summary>怎样核对 ZIP 文件的 SHA-256？</summary>
+        <ol>
+          <li>打开 Mac 的「终端」，输入 <code>shasum -a 256</code>，再按一次空格键。</li>
+          <li>把下载的原始 ZIP 拖到终端窗口并按回车。此命令只读取文件，计算校验值。</li>
+          <li>把结果开头的 64 位十六进制字符与发布页中对应 ZIP 的 SHA-256 逐位比对。若找不到原始 ZIP 或校验值，请勿继续。</li>
+        </ol>
+      </details>
+      <p>确认一致且可信后，在「系统设置」打开<strong>「隐私与安全性」</strong>，向下找到 <strong>Frame</strong>，点<strong>「仍要打开」</strong>，再次核对名称后点「打开」。仅为 Frame 添加例外，保留其余安全设置。</p>
+      <aside>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 2H17L22 7V17L17 22H7L2 17V7Z"/><path d="M12 6V14M12 16V18"/></svg>
+        <p>若校验值不一致、来源不明，或系统提示「已损坏」「会损坏电脑」，请立即停止，不要打开或添加例外。</p>
+      </aside>
+    </section>
+    <footer>
+      <a href="https://github.com/tonyDango/Frame-Releases/releases" rel="noreferrer">下载与 SHA-256 校验值 ↗</a>
+      <a href="https://support.apple.com/zh-cn/102445" rel="noreferrer">Apple 支持 · 在 Mac 上安全地打开 App ↗</a>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
