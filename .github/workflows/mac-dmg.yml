@@ -2,6 +2,14 @@ name: Frame drag and drop DMG
 on:
   workflow_dispatch:
     inputs:
+      macos:
+        description: 'Apple Silicon runner'
+        required: true
+        type: choice
+        default: macos-15
+        options:
+          - macos-15
+          - macos-26
       version:
         description: 'Published version, without the v'
         required: true
@@ -13,7 +21,7 @@ on:
 permissions: {}
 jobs:
   mac:
-    runs-on: macos-26
+    runs-on: ${{ inputs.macos == 'macos-26' && 'macos-26' || 'macos-15' }}
     timeout-minutes: 12
     env:
       VERSION: ${{ inputs.version }}
