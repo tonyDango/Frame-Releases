@@ -9,7 +9,7 @@ Frame 是一款桌面视频创作工具。你可以从剧本、参考图或分�
 | 系统 | 正式发布的最新测试包 |
 | --- | --- |
 | Windows 64 位 | [下载 Windows 安装包](https://github.com/tonyDango/Frame-Releases/releases/latest/download/Frame-Windows-x64.msi) |
-| 配备 Apple 芯片的 Mac，macOS 14 或更高版本 | [下载 Mac 拖拽安装版 DMG](https://github.com/tonyDango/Frame-Releases/releases/download/v1.16.1/Frame-macOS-arm64.dmg) |
+| 配备 Apple 芯片的 Mac，macOS 14 或更高版本 | [下载 Mac 拖拽安装版 DMG](https://github.com/tonyDango/Frame-Releases/releases/download/v1.17.0/Frame-macOS-arm64.dmg) |
 
 [查看各版本的更新说明与附件](https://github.com/tonyDango/Frame-Releases/releases)
 
@@ -17,7 +17,7 @@ Frame 是一款桌面视频创作工具。你可以从剧本、参考图或分�
 
 1. 双击下载的 **DMG**。在弹出的访达窗口里，把左边的 **Frame** 拖进右边的 **应用程序** 文件夹。
 2. 复制完成后，推出 Frame 磁盘，再到「应用程序」里双击 Frame。无需运行 PKG。
-3. 测试版使用本地签名，尚无 Apple Developer ID 和 Apple 公证。若首次启动时系统仅提示无法验证开发者或无法检查恶意软件，请先确认来源可信，核对 [DMG 校验值](https://github.com/tonyDango/Frame-Releases/releases/tag/v1.16.1)，再到「系统设置 → 隐私与安全性」，在 Frame 旁点「仍要打开」，再确认「打开」。参见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+3. 测试版使用本地签名，尚无 Apple Developer ID 和 Apple 公证。若首次启动时系统仅提示无法验证开发者或无法检查恶意软件，请先确认来源可信，核对 [DMG 校验值](https://github.com/tonyDango/Frame-Releases/releases/tag/v1.17.0)，再到「系统设置 → 隐私与安全性」，在 Frame 旁点「仍要打开」，再确认「打开」。参见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
 
 若提示「已损坏」「会损坏电脑」或校验不一致，请停止安装。无需关闭系统安全保护。
 
@@ -28,7 +28,13 @@ Frame 是一款桌面视频创作工具。你可以从剧本、参考图或分�
 
 </details>
 
-如需备用格式，可下载 [Mac 版 ZIP](https://github.com/tonyDango/Frame-Releases/releases/download/v1.16.1/Frame-macOS-arm64.zip)，按解压后的指南操作。Windows 测试包暂未使用发布者证书签名。
+如需备用格式，可下载 [Mac 版 ZIP](https://github.com/tonyDango/Frame-Releases/releases/download/v1.17.0/Frame-macOS-arm64.zip)，按解压后的指南操作。Windows 测试包暂未使用发布者证书签名。
+
+## 可灵 4.5 Preview
+
+在「设置 → 模型连接 → 供应商连接 → 可灵 AI」填入已开通 4.5 Preview 的 API Key。回到「正在使用」，在「参考 / 文生视频」或「首尾帧视频」搜索 `可灵 4.5`。两个入口独立保存，支持 3–45 秒。制作手绘短片时，在创作画布的「导演写法」选择「二维动画」。
+
+480p 样片和 1080p 正片分开计费。仅生成样片不会自动购买正片。
 
 ## Seedance 2.6
 
