@@ -9,15 +9,11 @@ Frame 是一款桌面视频创作工具。你可以从剧本、参考图或分�
 | 系统 | 正式发布的最新测试包 |
 | --- | --- |
 | Windows 64 位 | [下载 Windows 安装包](https://github.com/tonyDango/Frame-Releases/releases/latest/download/Frame-Windows-x64.msi) |
-| 配备 Apple 芯片的 Mac，macOS 14 或更高版本 | [下载 Mac 测试版 ZIP](https://github.com/tonyDango/Frame-Releases/releases/download/v1.19.0/Frame-macOS-arm64.zip) |
+| 配备 Apple 芯片的 Mac，macOS 14 或更高版本 | [下载 Mac 拖拽安装版 DMG](https://github.com/tonyDango/Frame-Releases/releases/download/v1.19.0/Frame-macOS-arm64.dmg) |
 
 [查看各版本的更新说明与附件](https://github.com/tonyDango/Frame-Releases/releases)
 
 ## 在 Mac 上安装 Frame
-
-当前版本可直接解压 ZIP，将 Frame 拖入「应用程序」文件夹。请先对照[发布页](https://github.com/tonyDango/Frame-Releases/releases/tag/v1.19.0)的 ZIP SHA-256 校验值。首次安装后按启动提示更新至 1.19.0-ui.1，启用等高布局。
-
-### 使用 DMG 时
 
 1. 双击下载的 **DMG**。在弹出的访达窗口里，把左边的 **Frame** 拖进右边的 **应用程序** 文件夹。
 2. 复制完成后，推出 Frame 磁盘，再到「应用程序」里双击 Frame。无需运行 PKG。
@@ -32,7 +28,7 @@ Frame 是一款桌面视频创作工具。你可以从剧本、参考图或分�
 
 </details>
 
-Windows 测试包暂未使用发布者证书签名。
+如需备用格式，可下载 [Mac 版 ZIP](https://github.com/tonyDango/Frame-Releases/releases/download/v1.19.0/Frame-macOS-arm64.zip)，按解压后的指南操作。Windows 测试包暂未使用发布者证书签名。
 
 ## 本地推理
 
