@@ -17,9 +17,7 @@ Frame 是一款桌面视频创作工具。你可以从剧本、参考图或分�
 | 系统 | 正式发布的最新测试包 |
 | --- | --- |
 | Windows 64 位 | [下载 Windows 安装包](https://github.com/tonyDango/Frame-Releases/releases/latest/download/Frame-Windows-x64.msi) |
-| 配备 Apple 芯片的 Mac，macOS 14 或更高版本 | [下载 Mac 拖拽安装版 DMG](https://github.com/tonyDango/Frame-Releases/releases/download/v1.21.0/Frame-macOS-arm64.dmg) |
-
-Mac 用户可用现有 DMG 安装后从「设置 → 软件更新」升级至 1.22.0。
+| 配备 Apple 芯片的 Mac，macOS 14 或更高版本 | [下载 Mac 拖拽安装版 DMG](https://github.com/tonyDango/Frame-Releases/releases/download/v1.22.0/Frame-macOS-arm64.dmg) |
 
 [查看各版本的更新说明与附件](https://github.com/tonyDango/Frame-Releases/releases)
 
@@ -27,7 +25,7 @@ Mac 用户可用现有 DMG 安装后从「设置 → 软件更新」升级至 1.
 
 1. 双击下载的 **DMG**。在弹出的访达窗口里，把左边的 **Frame** 拖进右边的 **应用程序** 文件夹。
 2. 复制完成后，推出 Frame 磁盘，再到「应用程序」里双击 Frame。无需运行 PKG。
-3. 测试版使用本地签名，尚无 Apple Developer ID 和 Apple 公证。若首次启动时系统仅提示无法验证开发者或无法检查恶意软件，请先确认来源可信，核对 [DMG 校验值](https://github.com/tonyDango/Frame-Releases/releases/tag/v1.21.0)，再到「系统设置 → 隐私与安全性」，在 Frame 旁点「仍要打开」，再确认「打开」。参见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+3. 测试版使用本地签名，尚无 Apple Developer ID 和 Apple 公证。若首次启动时系统仅提示无法验证开发者或无法检查恶意软件，请先确认来源可信，核对 [DMG 校验值](https://github.com/tonyDango/Frame-Releases/releases/tag/v1.22.0)，再到「系统设置 → 隐私与安全性」，在 Frame 旁点「仍要打开」，再确认「打开」。参见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
 
 若提示「已损坏」「会损坏电脑」或校验不一致，请停止安装。无需关闭系统安全保护。
 
@@ -38,7 +36,7 @@ Mac 用户可用现有 DMG 安装后从「设置 → 软件更新」升级至 1.
 
 </details>
 
-如需备用格式，可下载 [Mac 版 ZIP](https://github.com/tonyDango/Frame-Releases/releases/download/v1.21.0/Frame-macOS-arm64.zip)，按解压后的指南操作。Windows 测试包暂未使用发布者证书签名。
+如需备用格式，可下载 [Mac 版 ZIP](https://github.com/tonyDango/Frame-Releases/releases/download/v1.22.0/Frame-macOS-arm64.zip)，按解压后的指南操作。Windows 测试包暂未使用发布者证书签名。
 
 ## 本地推理
 
