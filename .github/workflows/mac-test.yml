@@ -90,7 +90,7 @@ jobs:
           ditto -x -k Frame-macOS-arm64.zip "Test Applications"
           cmp "Test Applications/首次打开 Frame.html" "portable/首次打开 Frame.html"
           codesign --verify --deep --strict "Test Applications/Frame.app"
-      - name: Launch the unpacked Mac build and test the workbench in demo mode
+      - name: Launch the unpacked Mac build and verify its login boundary
         shell: bash
         run: |
           set -euo pipefail
@@ -121,19 +121,40 @@ jobs:
                               info=json.load(response)
                       except Exception:continue
                       assert info['version'] == os.environ['VERSION']
-                      with urllib.request.urlopen(prefix+'/api/settings') as response:
-                          assert json.load(response)['demo']
+                      import urllib.error
                       with urllib.request.urlopen(prefix+'/') as response:
-                          assert b'Frame' in response.read()
-                      print('Frame backend ready:', info['version'])
-                      if (res/'application/app/speech/ggml-base-q8_0.bin').exists():
-                          import hashlib
-                          wav = urllib.request.urlopen('https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/samples/jfk.wav',timeout=30).read()
-                          assert hashlib.sha256(wav).hexdigest()=='59dfb9a4acb36fe2a2affc14bacbee2920ff435cb13cc314a08c13f66ba7860e'
-                          request=urllib.request.Request(prefix+'/api/composer/transcribe',data=wav,headers={'Content-Type':'audio/wav'})
-                          with urllib.request.urlopen(request,timeout=90) as result:
-                              assert 'country' in json.load(result)['text'].lower()
-                          print('Bundled offline speech passed')
+                          shell=response.read()
+                      if b'signInGate' in shell:
+                          assert b'/static/app.js' not in shell
+                          for path in ('/api/projects','/api/settings','/api/profile','/media/test.png'):
+                              try:
+                                  urllib.request.urlopen(prefix+path,timeout=5)
+                              except urllib.error.HTTPError as error:
+                                  assert error.code==401, (path,error.code)
+                              else:
+                                  raise RuntimeError('Workspace exposed without login: '+path)
+                          req=urllib.request.Request(prefix+'/api/account/status',data=b'{}',
+                                  headers={'Content-Type':'application/json','X-Frame-Account':'1'})
+                          with urllib.request.urlopen(req,timeout=5) as response:
+                              status=json.load(response)
+                              assert status['available'] and not status['signed_in'] and status['channels']==['email']
+                          print('Email sign-in gate passed; signed-out workspace and media blocked.')
+                      else:
+                          # Preserve the guest smoke test for older releases only.
+                          assert tuple(map(int,info['version'].split('.'))) < (1,22,0)
+                          with urllib.request.urlopen(prefix+'/api/settings') as response:
+                              assert json.load(response)['demo']
+                          with urllib.request.urlopen(prefix+'/') as response:
+                              assert b'Frame' in response.read()
+                          print('Frame backend ready:', info['version'])
+                          if (res/'application/app/speech/ggml-base-q8_0.bin').exists():
+                              import hashlib
+                              wav = urllib.request.urlopen('https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/samples/jfk.wav',timeout=30).read()
+                              assert hashlib.sha256(wav).hexdigest()=='59dfb9a4acb36fe2a2affc14bacbee2920ff435cb13cc314a08c13f66ba7860e'
+                              request=urllib.request.Request(prefix+'/api/composer/transcribe',data=wav,headers={'Content-Type':'audio/wav'})
+                              with urllib.request.urlopen(request,timeout=90) as result:
+                                  assert 'country' in json.load(result)['text'].lower()
+                              print('Bundled offline speech passed')
                       time.sleep(7)
                       assert p.poll() is None
                       break

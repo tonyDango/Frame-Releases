@@ -157,11 +157,32 @@ jobs:
                               info=json.load(response)
                       except Exception:continue
                       assert info['version'] == os.environ['VERSION']
-                      with urllib.request.urlopen(prefix+'/api/settings') as response:
-                          assert json.load(response)['demo']
+                      import urllib.error
                       with urllib.request.urlopen(prefix+'/') as response:
-                          assert b'Frame' in response.read()
-                      print('Frame backend ready:', info['version'])
+                          shell=response.read()
+                      if b'signInGate' in shell:
+                          assert b'/static/app.js' not in shell
+                          for path in ('/api/projects','/api/settings','/api/profile','/media/test.png'):
+                              try:
+                                  urllib.request.urlopen(prefix+path,timeout=5)
+                              except urllib.error.HTTPError as error:
+                                  assert error.code==401, (path,error.code)
+                              else:
+                                  raise RuntimeError('Workspace exposed without login: '+path)
+                          req=urllib.request.Request(prefix+'/api/account/status',data=b'{}',
+                                  headers={'Content-Type':'application/json','X-Frame-Account':'1'})
+                          with urllib.request.urlopen(req,timeout=5) as response:
+                              status=json.load(response)
+                              assert status['available'] and not status['signed_in'] and status['channels']==['email']
+                          print('Email sign-in gate passed; signed-out workspace and media blocked.')
+                      else:
+                          # Preserve the guest smoke test for older releases only.
+                          assert tuple(map(int,info['version'].split('.'))) < (1,22,0)
+                          with urllib.request.urlopen(prefix+'/api/settings') as response:
+                              assert json.load(response)['demo']
+                          with urllib.request.urlopen(prefix+'/') as response:
+                              assert b'Frame' in response.read()
+                          print('Frame backend ready:', info['version'])
                       time.sleep(7)
                       assert p.poll() is None
                       break
