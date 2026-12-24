@@ -1,0 +1,26 @@
+name: 功能建议
+description: 提出希望改善的创作步骤或新能力
+title: "[建议] "
+body:
+  - type: markdown
+    attributes:
+      value: 反馈内容公开可见。请使用虚构示例，不要附上个人信息、密钥或未发布素材。
+  - type: textarea
+    id: need
+    attributes:
+      label: 你想完成什么？
+      description: 说说你在制作哪一类影片，在哪一步遇到困难。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 理想的操作和结果
+      placeholder: 我希望在……选择……之后，能够……
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: 目前如何处理？
+      description: 如有替代方案，欢迎告诉我们哪里最花时间。

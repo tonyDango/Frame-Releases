@@ -4,6 +4,8 @@
 
 Frame 是一款桌面视频创作工具。你可以从剧本、参考图或分镜开始，安排角色和机位，预审提示词，生成画面与声音，最后在时间线上剪辑并导出。
 
+[使用手册](docs/README.md) · [制作第一条短片](docs/first-film.md) · [问题反馈与功能建议](https://github.com/tonyDango/Frame-Releases/issues/new/choose) · [账号与数据](docs/privacy.md)
+
 ## 下载安装
 
 | 系统 | 正式发布的最新测试包 |

@@ -1,0 +1,52 @@
+name: 报告问题
+description: 某个操作出错、没有反应或显示异常
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里是公开讨论区。请遮挡联系方式、密钥、文件路径和未发布作品。请勿上传项目数据库或完整日志。
+        遇到登录、模型连接或更新问题时，可先看[常见问题](https://github.com/tonyDango/Frame-Releases/blob/main/docs/support.md)。
+  - type: input
+    id: version
+    attributes:
+      label: Frame 版本和操作系统
+      description: 在「设置 → 软件更新」查看版本。
+      placeholder: 例如 Frame 1.20.0，Windows 11，缩放 150%
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 出问题的位置
+      options:
+        - 安装或更新
+        - 登录与个人资料
+        - 模型连接或本地部署
+        - 导演助手与一键成片
+        - 脚本、分镜或人物
+        - 空间调度
+        - 画面、视频与声音
+        - 评审与返修
+        - 后期与导出
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 你做了哪些操作？
+      description: 写清使用的是演示、API 还是本地模型。尽量用可公开的示例。
+      placeholder: |
+        1. 打开……
+        2. 点击……
+        3. 出现……
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果和期望结果
+      description: 可附上已脱敏的错误提示或截图。
+    validations:
+      required: true

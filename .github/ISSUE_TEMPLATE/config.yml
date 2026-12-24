@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Frame 使用手册
+    url: https://github.com/tonyDango/Frame-Releases/blob/main/docs/README.md
+    about: 先试试演示教程，或排查模型连接、返修和导出问题。
