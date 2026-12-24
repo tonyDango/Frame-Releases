@@ -6,12 +6,20 @@ Frame 是一款桌面视频创作工具。你可以从剧本、参考图或分�
 
 [使用手册](docs/README.md) · [制作第一条短片](docs/first-film.md) · [问题反馈与功能建议](https://github.com/tonyDango/Frame-Releases/issues/new/choose) · [账号与数据](docs/privacy.md)
 
+## Frame 1.20.0
+
+左上角可打开项目主页、使用手册和问题反馈。点击左下角头像可用邮箱验证码登录，短信暂未开放。仍可免登录在本机创作。
+
+未登录时基础使用次数只保存在本机。登录后，新的基础计数会按日期、版本和系统类别汇总。作品统计默认关闭，可在「账号与隐私」开启或删除。统计不含提示词、对话、原始作品、密钥和原始报错。[了解数据用途](docs/privacy.md)
+
 ## 下载安装
 
 | 系统 | 正式发布的最新测试包 |
 | --- | --- |
 | Windows 64 位 | [下载 Windows 安装包](https://github.com/tonyDango/Frame-Releases/releases/latest/download/Frame-Windows-x64.msi) |
 | 配备 Apple 芯片的 Mac，macOS 14 或更高版本 | [下载 Mac 拖拽安装版 DMG](https://github.com/tonyDango/Frame-Releases/releases/download/v1.19.0/Frame-macOS-arm64.dmg) |
+
+Mac 用户可用现有 DMG 安装后从「设置 → 软件更新」升级至 1.20.0。
 
 [查看各版本的更新说明与附件](https://github.com/tonyDango/Frame-Releases/releases)
 
